@@ -45,6 +45,7 @@ const ProtectedRoute = ({ children }) => {
 };
 
 // Main App component
+// Force rebuild commit - Vercel layout cache refresh 1
 const AppContent = () => {
   return (
     <Router>
