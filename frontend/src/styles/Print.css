@@ -1,0 +1,126 @@
+/* Print.css */
+
+/* Hide interactive UI during print */
+@media print {
+  @page {
+    margin: 0; /* Disables browser-printed header/footer date, time, title, and URLs */
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important; /* Perfect print size */
+    font-family: Arial, Helvetica, sans-serif !important; /* Extremely ATS Friendly */
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide navigation, forms, editors, chatbot bubble, settings bar */
+  .no-print,
+  nav,
+  header,
+  footer,
+  .editor-sidebar,
+  .btn,
+  .chatbot-container,
+  .settings-bar,
+  .theme-toggle,
+  .toast,
+  .no-print-container {
+    display: none !important;
+  }
+
+  /* Expand the preview container to fill the entire page */
+  .editor-layout {
+    display: block !important;
+  }
+
+  .preview-container {
+    width: 100% !important;
+    height: auto !important; /* Remove fixed editor height */
+    overflow: visible !important; /* Disable scrollbars on print */
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+    display: block !important;
+  }
+
+  /* Printable Resume Layout Styles */
+  .resume-print-sheet {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 16mm 20mm !important; /* Professional standard print margins */
+    margin: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Prevent sections from splitting awkwardly across pages */
+  .resume-section-item,
+  .resume-experience-item,
+  .resume-education-item,
+  .resume-project-item {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* ATS friendly layouts: standard block styling instead of columns */
+  .resume-header {
+    text-align: center !important;
+    margin-bottom: 12pt !important;
+    border-bottom: 1px solid #000000 !important;
+    padding-bottom: 6pt !important;
+  }
+
+  .resume-header h1 {
+    font-size: 18pt !important;
+    margin-bottom: 2pt !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+  }
+
+  .resume-header .contact-info {
+    font-size: 9pt !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .resume-header .contact-info span:not(:last-child)::after {
+    content: " |" !important;
+    margin-left: 8px !important;
+  }
+
+  .resume-section {
+    margin-bottom: 12pt !important;
+  }
+
+  .resume-section-title {
+    font-size: 12pt !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    border-bottom: 1px solid #333333 !important;
+    margin-bottom: 6pt !important;
+    padding-bottom: 2pt !important;
+  }
+
+  /* Force background colors/borders to render if needed, but keep simple */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Clean up links for printing */
+  a {
+    text-decoration: none !important;
+    color: #000000 !important;
+  }
+}
