@@ -402,8 +402,8 @@ html {
 .editor-page-container {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden;
+  height: calc(100vh - 68px) !important;
+  overflow: hidden !important;
 }
 
 .editor-layout {

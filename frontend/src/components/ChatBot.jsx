@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { MessageSquare, X, Send, Settings, Sparkles, AlertCircle, FileText, CheckCircle } from 'lucide-react';
+import { API_BASE } from '../config/api';
 
 const ChatBot = ({ resumeData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,7 +49,7 @@ const ChatBot = ({ resumeData }) => {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

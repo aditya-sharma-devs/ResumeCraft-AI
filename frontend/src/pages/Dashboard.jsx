@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FileText, Plus, Edit2, Trash2, Calendar, FileDown, Sparkles } from 'lucide-react';
+import { API_BASE } from '../config/api';
 
 const Dashboard = () => {
   const [resumes, setResumes] = useState([]);
@@ -13,7 +14,7 @@ const Dashboard = () => {
   const fetchResumes = async () => {
     try {
       setLoadingResumes(true);
-      const response = await fetch('/api/resumes', {
+      const response = await fetch(`${API_BASE}/api/resumes`, {
         headers: {
           ...authHeader(),
         },
@@ -38,7 +39,7 @@ const Dashboard = () => {
 
   const handleCreateResume = async () => {
     try {
-      const response = await fetch('/api/resumes', {
+      const response = await fetch(`${API_BASE}/api/resumes`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -77,7 +78,7 @@ const Dashboard = () => {
     }
 
     try {
-      const response = await fetch(`/api/resumes/${id}`, {
+      const response = await fetch(`${API_BASE}/api/resumes/${id}`, {
         method: 'DELETE',
         headers: {
           ...authHeader(),

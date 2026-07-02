@@ -463,7 +463,7 @@ const LandingPage = () => {
           <Link to="/" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Home</Link>
           <Link to={user ? "/dashboard" : "/login"} style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Dashboard</Link>
           <a href="#features" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Features</a>
-          <a href="https://github.com" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Source Code</a>
+          <a href="https://github.com/aditya-sharma-devs/ResumeCraft-AI" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Source Code</a>
         </div>
         <p style={{ margin: 0, fontSize: '0.8rem' }}>&copy; {new Date().getFullYear()} ResumeCraft AI. ATS-Optimized MERN application for modern candidates.</p>
       </footer>

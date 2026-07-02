@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE } from '../config/api';
 import ResumeForm from '../components/ResumeForm';
 import ResumePreview from '../components/ResumePreview';
 import ChatBot from '../components/ChatBot';
@@ -26,7 +27,7 @@ const EditorPage = () => {
     const fetchResume = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`/api/resumes/${id}`, {
+        const response = await fetch(`${API_BASE}/api/resumes/${id}`, {
           headers: {
             ...authHeader()
           }
@@ -80,7 +81,7 @@ const EditorPage = () => {
   const autoSaveResume = async (dataToSave) => {
     setSaveStatus('saving');
     try {
-      const response = await fetch(`/api/resumes/${id}`, {
+      const response = await fetch(`${API_BASE}/api/resumes/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -107,7 +108,7 @@ const EditorPage = () => {
     }
     setSaveStatus('saving');
     try {
-      const response = await fetch(`/api/resumes/${id}`, {
+      const response = await fetch(`${API_BASE}/api/resumes/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
